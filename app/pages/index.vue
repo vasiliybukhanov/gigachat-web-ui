@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChatChunk, ChatMessage } from '~/types/chat'
+import type { ChatChunk, ChatMessage } from '#shared/types/chat'
 import { isChatError } from '~/utils/error'
 
 const messages = ref<ChatMessage[]>([])

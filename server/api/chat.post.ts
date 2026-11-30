@@ -1,4 +1,5 @@
-import { ChatErrorChunk } from '~/types/chat'
+import type { ChatErrorChunk } from '#shared/types/chat'
+import { SYSTEM_PROMPT } from '../utils/systemPrompt'
 
 export default defineEventHandler(async (event) => {
   const { messages } = await readBody(event)
@@ -11,6 +12,12 @@ export default defineEventHandler(async (event) => {
 
   const url = useRuntimeConfig().chatUrl
 
+  const userMessages = messages.filter(
+    (m) => m.role === 'user' || m.role === 'assistant',
+  )
+
+  const payload = [{ role: 'system', content: SYSTEM_PROMPT }, ...userMessages]
+
   const upstream = await fetch(url, {
     method: 'POST',
     headers: {
@@ -19,7 +26,7 @@ export default defineEventHandler(async (event) => {
     },
     body: JSON.stringify({
       model: 'GigaChat-2',
-      messages,
+      messages: payload,
       stream: true,
     }),
   })

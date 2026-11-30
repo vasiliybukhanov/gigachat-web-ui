@@ -1,5 +1,5 @@
-import { getCurrentDatetime } from './tools/current-datetime'
-import { searchDocs } from './tools/search-docs'
+import { getCurrentDatetime } from './tools/currentDatetime'
+import { searchDocs } from './tools/searchDocs'
 import type { Tool } from './tools/types'
 
 export const TOOLS: Record<string, Tool> = {
